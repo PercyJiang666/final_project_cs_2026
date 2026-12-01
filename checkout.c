@@ -147,4 +147,5 @@ void checkout(char* s,carts* cs,head* fir_head){
     else if(gift_sent!=(total/1000))fprintf(output,"GIFT_SHORT %d\n",(total/1000-gift_sent));
     int profit = total - cost;
     fprintf(output,"PROFIT %d\n",profit);
+    delete_cart(c);
 }

@@ -149,7 +149,7 @@ list* add_batch(char *p,char *n,int q,int u,head* fir_head,int bid){
     now->head = h;
     now->b =bat;
     h->tail = now;
-    return new_list();
+    return now;
 }
 int get_value(head* h){
     list* now = h->nxt;

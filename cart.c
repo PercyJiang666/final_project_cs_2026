@@ -8,22 +8,25 @@
 static const float CIC = 1.5; //CART_INCREAS_CONST
 void delete_all_cart(carts* cs){
     for(int i=0;i<10;i++)
-        if(cs->cs[i].quan!=NULL){
-            free(cs->cs[i].quan);
-            cs->cs[i].quan = NULL;
-        }
-    return;
+        delete_cart(&cs->cs[i]);
 }
 void delete_cart(cart* c){
+    free(c->pids);
     free(c->quan);
+    c->pids = NULL;
     c->quan = NULL;
     c->size = -1;
+    c->amount = 0;
+    c->cid[0] = '\0';
 }
 carts* new_carts(){
     carts* cs = malloc(sizeof(carts));
     for(int i=0;i<10;i++){
+        cs->cs[i].cid[0] = '\0';
+        cs->cs[i].pids = NULL;
         cs->cs[i].quan = NULL;
         cs->cs[i].size = -1;
+        cs->cs[i].amount = 0;
     }
         
     return cs;
@@ -67,7 +70,7 @@ void add_cart(char* s,carts* cs){
 }
 cart* find_cart_with_cid(char cid[],carts* cs){
     for(int i=0;i<10;i++)
-        if(same_string(cs->cs[i].cid,cid))return cs->cs+i;
+        if(cs->cs[i].size!=-1&&same_string(cs->cs[i].cid,cid))return cs->cs+i;
     return NULL;
 }
 int find_quan_in_cart_with_pid(char *s,cart* c){

@@ -8,3 +8,6 @@
 !*.c
 !src/
 !src/**
+!tests/
+!tests/P11/
+!tests/P11/**
