@@ -1,0 +1,8 @@
+*
+
+!.gitignore
+
+!report.pdf
+!Makefile
+!*.h
+!*.c
