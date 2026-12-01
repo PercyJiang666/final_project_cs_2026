@@ -6,3 +6,5 @@
 !Makefile
 !*.h
 !*.c
+!src/
+!src/**
