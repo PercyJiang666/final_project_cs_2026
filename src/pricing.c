@@ -30,6 +30,10 @@ void promo(char s[],head* fir_head){
     //printf("%s %s %s %s\n",s,s+ar,s+nr,s+br);
     head* A = find_head_with_pid(s,fir_head);
     head* B = find_head_with_pid(s+nr,fir_head);
+    if(A==NULL||B==NULL){
+        fprintf(output,"ERR NO_PRODUCT\n");
+        return;
+    }
     pro.pA = A;
     pro.pB = B;
     pro.n = toint(s+ar);

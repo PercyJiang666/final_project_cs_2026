@@ -61,7 +61,7 @@ void start_store(FILE* file){
                 break;
             case QUIT:
                 quit(fir_head,cs);
-                break;
+                return;
         }
     }
 }

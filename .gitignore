@@ -11,3 +11,7 @@
 !tests/
 !tests/P11/
 !tests/P11/**
+!tests/P12/
+!tests/P12/**
+!tests/P13/
+!tests/P13/**
